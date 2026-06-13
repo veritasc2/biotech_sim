@@ -1,0 +1,67 @@
+agents:
+  market_maker:
+    count: 3
+    reaction_time_ms: 0
+    spread_normal_bps: 5
+    spread_event_multiplier: 12.0
+    inventory_limit_shares: 50000
+    delta_limit: 0.05
+    quote_size_shares: 500
+
+  pod_shop:
+    shops: 3
+    pods_per_shop: [4, 6, 5]     # each shop has different pod count
+    reaction_time_ms_range: [10, 500]
+    daily_pnl_stop_pct: 1.5      # pod stops at -1.5% daily PnL
+    max_position_pct_adtv: 0.05  # max 5% of ADTV per pod
+    leverage_max: 2.0
+
+  long_only:
+    count: 4
+    reaction_time_s_range: [5, 15]
+    max_position_pct_aum: 0.05
+    rebalance_fraction_per_day: 0.10
+    aum_range_bn: [2.0, 40.0]
+    positive_surprise_add_pct: [0.05, 0.15]
+    negative_surprise_trim_pct: [0.20, 0.40]
+
+  hedge_fund:
+    count: 3
+    reaction_time_s_range: [1, 5]
+    leverage_max: 3.0
+    catalyst_position_pct_nav: 0.08
+    aum_range_bn: [0.5, 8.0]
+
+  quant_fund:
+    count: 2
+    reaction_time_ms_range: [100, 2000]
+    flat_pre_event: true
+    trend_signal_threshold: 0.02   # 2% move triggers trend entry
+    position_pct_adtv: 0.03
+
+  retail:
+    count: 500                     # many small agents
+    reaction_time_s_range: [30, 300]
+    position_size_usd_range: [500, 50000]
+    momentum_threshold_pct: 0.05
+    fomo_multiplier: 1.8           # FOMO amplifies position size
+    otm_call_probability: 0.35
+
+  index_fund:
+    count: 2
+    rebalance_at_eod: true
+    float_weight_sensitivity: 1.0
+    tracking_error_tolerance_bps: 5
+
+  market_neutral:
+    count: 2
+    reaction_time_ms_range: [100, 2000]
+    beta_limit: 0.05
+    pair_spread_entry_zscore: 1.5
+    pair_spread_exit_zscore: 0.3
+
+  options_participant:
+    count: 2
+    reaction_time_ms_range: [1, 1000]
+    iv_crush_fraction: 0.55        # IV drops 55% post-event
+    delta_hedge_frequency_ticks: 5 # re-hedge every 5 ticks

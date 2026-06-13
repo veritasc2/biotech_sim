@@ -1,0 +1,36 @@
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  password_env: REDIS_PASSWORD    # optional; reads from env
+
+streams:
+  event_stream: "biotech:events"
+  fill_stream:  "biotech:fills"
+  price_stream: "biotech:prices"
+  maxlen: 10000                   # MAXLEN for each stream (rolling window)
+
+consumer_groups:
+  # name → group name on the event stream
+  market_maker:      "cg:market_maker"
+  pod_shop:          "cg:pod_shop"
+  quant_fund:        "cg:quant_fund"
+  long_only:         "cg:long_only"
+  hedge_fund:        "cg:hedge_fund"
+  retail:            "cg:retail"
+  index_fund:        "cg:index_fund"
+  market_neutral:    "cg:market_neutral"
+  options_participant: "cg:options"
+
+# Artificial read-delay injected BEFORE each consumer calls XREADGROUP
+# Values are (min_ms, max_ms); drawn from uniform distribution
+latency_ms:
+  market_maker:        [0, 1]
+  pod_shop:            [10, 500]
+  quant_fund:          [100, 2000]
+  market_neutral:      [100, 2000]
+  options_participant: [1, 1000]
+  long_only:           [5000, 15000]
+  hedge_fund:          [1000, 5000]
+  index_fund:          [28800000, 28800000]   # end-of-day = 8 hrs in ms
+  retail:              [30000, 300000]

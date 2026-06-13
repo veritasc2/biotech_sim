@@ -1,0 +1,35 @@
+simulation:
+  n_runs: 10000
+  tick_size_cents: 1
+  event_window_ticks: 300        # 300 ticks = 30 seconds at 100ms/tick
+  pre_event_ticks: 50
+  post_event_ticks: 600
+  tick_duration_ms: 100
+
+  halt:
+    threshold_pct: 20.0          # LULD halt if price moves ±20% in window
+    window_ticks: 50             # 50 ticks = 5 minutes
+    reopen_delay_ticks: 150      # 15-minute halt
+
+  ssr:
+    trigger_pct: -10.0           # Short Sale Restriction on -10% decline
+    downside_velocity_reduction: 0.20   # SSR reduces further downside by 20%
+
+  dark_pool:
+    internalization_fraction: 0.30     # 30% of retail orders internalized
+
+  monte_carlo:
+    random_seed: null            # null = stochastic; set int for reproducibility
+    ray_num_cpus: 8
+    batch_size: 500              # runs per Ray batch
+
+persistence:
+  backend: timescaledb
+  store_terminal_state: true
+  store_sample_paths: true
+  sample_path_fraction: 0.01    # store 1% of full paths = 100 paths per scenario
+  connection_string_env: DATABASE_URL
+
+logging:
+  level: INFO
+  structured: true
